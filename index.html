@@ -307,6 +307,7 @@ fetch('https://docs.google.com/forms/d/e/1FAIpQLSeMFAjYaYUUiR7VPn7BhvdL3if3p7__s
 </div></section>
 <a class="btn sticky" href="#book">Book a call →</a>
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>window.addEventListener("message",function(e){if(e.origin==="https://calendly.com"&&e.data&&e.data.event==="calendly.event_scheduled"){setTimeout(function(){window.location.href="/call/"},1500)}});</script>
 <footer style="border-top:1px solid var(--line)">
 <div class="wrap" style="padding-top:32px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:var(--dim)">
 <span><span class="dot" style="margin-right:8px"></span>The Organic System · YouTube for founders</span>
