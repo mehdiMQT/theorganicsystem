@@ -31,6 +31,11 @@ input:focus{outline:none;border-color:var(--gold)}
 .small{font-size:13px;color:var(--dim);margin:2px 0 14px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 17px Inter,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 8px 30px rgba(255,59,48,.25)}
 .btn:disabled{opacity:.7}
+.q{font-weight:600;margin:6px 0 10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.opts button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:#0E0E0E;color:var(--tx);font:500 14px Inter,sans-serif;cursor:pointer;padding:6px 10px}
+.opts button.on{border-color:var(--gold);color:var(--gold)}
+.err{color:var(--red);font-size:14px;margin:-4px 0 10px}
 .ok h2{font-family:"Inter Tight",Inter,sans-serif;font-size:30px;margin:0 0 10px}
 .ok p{color:var(--mu)}
 .alt{display:block;text-align:center;margin-top:14px;color:var(--mu);font-size:15px}
@@ -52,10 +57,21 @@ input:focus{outline:none;border-color:var(--gold)}
   <form class="card" id="f" onsubmit="return send(event)">
     <input name="entry.1429896837" required placeholder="Prénom" autocomplete="given-name">
     <input name="entry.340757668" type="email" required placeholder="Email" autocomplete="email">
-    <input id="wa" placeholder="WhatsApp (facultatif)" inputmode="tel" autocomplete="tel">
+    <input id="wa" required placeholder="WhatsApp" inputmode="tel" autocomplete="tel">
+    <input id="ig" placeholder="Instagram (facultatif)" autocapitalize="off">
+    <div class="q">Vous avez une activité ?</div>
+    <div class="opts" id="act">
+      <button type="button" data-v="Oui, j'ai une entreprise">Oui, j'ai une entreprise</button>
+      <button type="button" data-v="Je lance mon projet">Je lance mon projet</button>
+      <button type="button" data-v="Étudiant(e)">Étudiant(e)</button>
+      <button type="button" data-v="Pas encore">Pas encore</button>
+    </div>
+    <input id="actd" placeholder="Laquelle ? (ex : salon de coiffure, marque de vêtements)" hidden>
     <p class="small">Je vous envoie la fiche tout de suite, sur cette page.</p>
     <input type="hidden" name="entry.479355941" value="Fiche branding (vidéo Darija)">
     <input type="hidden" name="entry.483548964" id="wa-h">
+    <input type="hidden" name="entry.1543030364" id="ig-h">
+    <input type="hidden" name="entry.1577055897" id="act-h">
     <button class="btn" type="submit">Recevoir la fiche</button>
   </form>
 </div>
@@ -70,8 +86,13 @@ input:focus{outline:none;border-color:var(--gold)}
 <p class="foot"><a href="https://instagram.com/mehdimqt">@mehdimqt</a></p>
 </div>
 <script>
-function send(e){e.preventDefault();var f=e.target,b=f.querySelector('button');b.textContent='Un instant…';b.disabled=true;
-var wa=document.getElementById('wa').value.trim();document.getElementById('wa-h').value=wa?('WhatsApp: '+wa):'';
+var act='';document.querySelectorAll('#act button').forEach(function(x){x.onclick=function(){document.querySelectorAll('#act button').forEach(function(y){y.classList.remove('on')});x.classList.add('on');act=x.dataset.v;var d=document.getElementById('actd');d.hidden=!(act==="Oui, j'ai une entreprise"||act==='Je lance mon projet')}});
+function send(e){e.preventDefault();var f=e.target;if(!act){var q=document.querySelector('.q');q.textContent='Vous avez une activité ? (choisissez une réponse)';q.style.color='var(--red)';return false}
+var b=f.querySelector('button[type=submit]');b.textContent='Un instant…';b.disabled=true;
+var g=function(i){return document.getElementById(i).value.trim()};
+document.getElementById('wa-h').value='WhatsApp: '+g('wa');
+document.getElementById('ig-h').value=g('ig')?('Instagram: '+g('ig')):'';
+document.getElementById('act-h').value=act+(g('actd')?(' : '+g('actd')):'');
 fetch('https://docs.google.com/forms/d/e/1FAIpQLSeMFAjYaYUUiR7VPn7BhvdL3if3p7__s5glSGPLzMUUkc8Rfg/formResponse',{method:'POST',mode:'no-cors',body:new FormData(f)})
 .catch(function(){}).finally(function(){document.getElementById('form-view').hidden=true;document.getElementById('ok-view').hidden=false;window.scrollTo(0,0)});return false}
 </script>
